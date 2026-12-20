@@ -1,1 +1,26 @@
+name: Build HiLyft VST3
 
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build VST3
+        run: cmake --build build --config Release --target HiLyft_VST3
+
+      - name: Upload HiLyft VST3
+        uses: actions/upload-artifact@v4
+        with:
+          name: HiLyft-Windows-VST3
+          path: build/HiLyft_artefacts/Release/VST3/HiLyft.vst3
